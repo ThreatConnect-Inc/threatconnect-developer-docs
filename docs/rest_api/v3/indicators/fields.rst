@@ -183,6 +183,7 @@ Alternatively, refer to the following table for a list of available fields that 
     - ``CIDR``
     - ``Email Subject``
     - ``Hashtag``
+    - ``IT Asset``
     - ``Mutex``
     - ``Registry Key``
     - ``User Agent``
@@ -389,6 +390,24 @@ Hashtag
      - Updatable?
    * - Hashtag
      - The hashtag term associated with the Hashtag Indicator
+     - String
+     - TRUE
+     - FALSE
+
+IT Asset
+=========
+
+.. list-table::
+   :widths: 20 20 20 20 20
+   :header-rows: 1
+
+   * - Field
+     - Description
+     - Type
+     - Required for Creation?
+     - Updatable?
+   * - Asset
+     - The summary of an IT asset (e.g., host, server, endpoint, cloud resource) in your environment
      - String
      - TRUE
      - FALSE
