@@ -168,6 +168,12 @@ Alternatively, refer to the following table for a list of available fields that 
      - TRUE
      - FALSE
      - "Address", "Host", "Registry Key"
+   * - xid
+     - The Indicator's XID
+     - String
+     - FALSE
+     - TRUE
+     - "bf9f83cc-7c9b-4221-9d5b-b59471a0630b"
 
 .. [1] To retrieve a list of available `Attribute Types <https://docs.threatconnect.com/en/latest/rest_api/v3/attribute_types/attribute_types.html>`_, send the following request: ``GET /v3/attributeTypes``.
 .. [2] To add a Description to an Indicator, use the ``attributes`` field to create a Description Attribute instead of the ``description`` field, as ``description`` is a read-only field. Similarly, to add a Source to an Indicator, use the ``attributes`` field to create a Source Attribute instead of the ``source`` field, as ``source`` is a read-only field.

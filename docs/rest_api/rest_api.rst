@@ -69,9 +69,11 @@ Threat Intelligence Endpoints
 .. toctree::
    :maxdepth: 2
 
+   v3/common_indicators/common_indicators
    v3/group_attributes/group_attributes
    v3/groups/groups
    v3/indicator_attributes/indicator_attributes
+   v3/indicator_confidence_deprecation/indicator_confidence_deprecation
    v3/indicator_enrichment/indicator_enrichment
    v3/indicators/indicators
    v3/exclusion_lists/exclusion_lists

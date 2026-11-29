@@ -19,11 +19,15 @@ Case Management Endpoints
 Threat Intelligence Endpoints
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+-   ``/v3/commonIndicators``
 -   ``/v3/groupAttributes``
 -   ``/v3/groups``
 -   ``/v3/groups/eventTypeCategories``
 -   ``/v3/indicatorAttributes``
 -   ``/v3/indicators``
+-   ``/v3/indicators/deprecate``
+-   ``/v3/indicators/deprecate/{id}``
+-   ``/v3/indicators/deprecate/preview``
 -   ``/v3/indicators/enrich``
 -   ``/v3/intelRequirements``
 -   ``/v3/intelRequirements/categories``
