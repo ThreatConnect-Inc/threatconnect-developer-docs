@@ -256,7 +256,14 @@
        | REG_SZ
      - String
      - Required for Registry Key Indicators if ``summary`` is not used
+   * - xid
+     - The Indicator's XID. If ``importXids`` is set to **false** in the batch job, the Indicator's XID will not be imported.
+     - Boolean
+     - Optional
 
 .. [1] 1 When creating File Occurrences, you must include *at least one* of the following fields in each File Occurrence object: ``date``, ``fileName``, or ``path``.
 
 .. [2] For File Indicators, you can define their file hashes as a concatenated string using colon delimiters in the ``summary`` field or as separate file hashes in the ``md5``, ``sha1``, and ``sha256`` fields. See the `"File Indicator Considerations" <#id11>`_ section for more information.
+
+.. note::
+  You can configure a Source so that batch jobs do not overwrite the ``confidence``, ``active``, or ``activeLocked`` values for existing Indicators in the Source. For more information, see the "`Blocking Indicator Confidence and Status Updates in a Source`_" section.

@@ -36,7 +36,8 @@ Send a request in the following format to create a batch job that will use the V
         "tagWriteType": "Append",
         "securityLabelWriteType": "Append",
         "fileMergeMode": "Merge",
-        "hashCollisionMode": "FavorIncoming"
+        "hashCollisionMode": "FavorIncoming",
+        "importXids": true
     }
 
 * ``version``: <*String*> The version of the Batch API to use. Set this field's value to ``V2`` to use the V2 Batch API.
@@ -67,6 +68,7 @@ Send a request in the following format to create a batch job that will use the V
     * **IgnoreExisting**: If a conflict exists between two or more existing File Indicators, the batch job will delete the existing File Indicators that caused conflict and then import the incoming File Indicator. If a conflict exists between one or more existing File Indicators and an incoming File Indicator, the batch job will ignore the existing Indicators. It will also remove their file hashes from the incoming Indicator, resulting in a new File Indicator being created without any conflicting file hashes. If all available file hashes are removed from the incoming Indicator, no new Indicator will be created.
     * **IgnoreIncoming**: The batch job will not import the incoming File Indicator causing the conflict, and existing File Indicators will not be updated.
     * **Split**: The batch job will not perform a merge; instead, it will apply the metadata (e.g., Threat and Confidence Ratings, Tags, Attributes) for the incoming File Indicator to all matching File Indicators in the specified owner.
+* ``importXids``: Specifies whether to allow (**true**) or disallow (**false**) the ingestion of Indicators that are assigned an XID. (Default value: **false**)
 
 .. note::
     If ``haltOnError`` is set to ``true`` and an error occurs during the batch process, the ``status`` for the batch job will be set to ``Completed`` and the value for ``errorCount`` will be greater than zero. Also, the value for ``unprocessedCount`` will be greater than zero unless the uploaded file did not contain valid JSON.
@@ -765,6 +767,41 @@ Use this method to define each hash value using the individual ``md5``, ``sha1``
 
 .. note::
     Occasionally, imported File Indicators may contain one or more hashes that existing File Indicators in the same owner also contain. Specifically, either an incoming or existing File Indicator will have additional hash type(s) that the other Indicator does not (e.g., the incoming Indicator has an MD5 and SHA1, while the existing Indicator has only the MD5, or vice versa). In this situation, the resulting File Indicator will end up with a "superset" of file hashes by either retaining the existing hash(es) or adding the new hash(es). However, certain situations may arise that require special processing when incoming file hash(es) cause conflicts with existing data (e.g., the incoming File Indicator contains an MD5 and SHA1, while the existing Indicator contains the same MD5 but a different SHA1). Use the ``fileMergeMode`` and ``hashCollisionMode`` fields to handle such situations.
+
+Blocking Indicator Confidence and Status Updates in a Source
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+ 
+You can configure a Source so that V2 Batch API imports do not overwrite the confidence rating or Indicator status of Indicators that already exist in that Source by doing the following:
+ 
+1. Log into ThreatConnect with a user account that has a System role of Administrator or Operations Administrator.
+2. From the **Settings** menu on the top navigation bar, select **Account Settings**.
+3. Select the **Communities/Sources** tab.
+4. Locate the Source you want to edit, and then click **Edit** in the **Options** column.
+5. On the **Community/Source Information** window, do the following:
+ 
+   a. (Optional) To prevent V2 Batch API imports from overwriting the confidence rating of existing Indicators in the Source, select the **Block Batch API Confidence Updates** checkbox.
+   b. (Optional) To prevent V2 Batch API imports from overwriting the Indicator status of existing Indicators in the Source, select the **Block Batch API Status Updates** checkbox.
+   c. Click **SAVE**.
+ 
+If you enable the **Block Batch API Confidence Updates** setting for a Source, be aware of the following behaviors:
+
+- **Existing Indicators**: If an existing Indicator has a confidence rating, the batch job retains it regardless of the ``confidence`` value in the input file, including when no value is provided. (The batch job still updates the other fields present in the input file.) If an existing Indicator does not have a confidence rating, the batch job sets its confidence rating to the value defined in the input file, if present.
+- **New Indicators**: For newly created Indicators, the batch job sets its confidence rating to the value defined in the input file, if present.
+- **Deprecation schedule**: The batch job does not restart an Indicator's confidence deprecation schedule. By default, a batch job with a ``confidence`` value greater than 0 restarts the schedule.
+ 
+If you enable the **Block Batch API Status Updates** setting for a Source, be aware of the following behaviors:
+ 
+- **Existing Indicators**: A batch job cannot change the ``active`` status or the ``activeLocked`` setting of an existing Indicator. This prevents a batch job from reactivating an Indicator that its deprecation schedule has already deactivated.
+- **New Indicators**: The setting does not affect new Indicators.
+ 
+If the settings are not enabled, be aware of the following behaviors:
+ 
+- **Confidence omitted**: If an input file does not include ``confidence``, the batch job clears the stored confidence rating for existing Indicators included in the batch job.
+- **Confidence provided**: If an input file includes ``confidence`` with a value greater than 0, the confidence deprecation schedule for existing Indicators included in the batch job will be restarted.
+ 
+.. note::
+ 
+   If the **Lock deprecation schedule** setting is enabled for a confidence deprecation rule, a batch job cannot restart the deprecation schedule. This setting works independently of the **Block Batch API Confidence Updates** and **Block Batch API Status Updates** settings for Sources.
 
 Example Request
 """""""""""""""
