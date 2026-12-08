@@ -23,13 +23,13 @@ The following is the request body schema for a POST request to the ``/v3/intelRe
 * ``description``: <*String*> A description of the IR.
 * ``earliestTimestamp``: <*DateTime*> The start date in an IR query date range (ISO 8601).
 * ``keywordSections``: <*Array*> **REQUIRED** The sections that the IR's keyword query contains.
-    * ``compareValue``: <*String*> **REQUIRED** Specifies whether the section is an **includes** or **excludes** section. (Accepted values: **includes**, **excludes**)
+    * ``compareValue``: <*String*> **REQUIRED** Specifies whether the section contains keywords to include (**includes** or **include**) or keywords to exclude (**excludes** or **exclude**). (Accepted values: **includes**, **include**, **excludes**, **exclude**)
     * ``keywords``: <*Array of Objects*> **REQUIRED** A list of keywords that the section contains. Note that the total number of keywords added to an IR must not exceed the IR keyword limit configured by your System Administrator (the default limit is 300 keywords). Otherwise, a **400 Bad Request** error will be returned.
         * ``value``: <*String*> **REQUIRED** The keyword's value. For best practices on defining keywords in IR keyword queries, see the `Best Practices: Keywords for Intelligence Requirements <https://knowledge.threatconnect.com/docs/best-practices-keywords-for-intelligence-requirements>`_ knowledge base article.
     * ``sectionNumber``: <*Integer*> **REQUIRED** The section number for the keyword section.
 * ``latestTimestamp``: <*DateTime*> The end date in an IR query date range (ISO 8601).
 * ``requirementText``: <*String*> **REQUIRED** The IR's summary (i.e., the question, topic, or statement on which the IR focuses). The summary provided cannot be the same as the summary for an existing IR on the ThreatConnect instance.
-* ``resetResults``: <*Boolean*> Specifies whether to include results that have been archived or marked as false results the next time results are retrieved for the IR.
+* ``resetResults``: <*Boolean*> Specifies whether to include (**true**) or exclude (**false**) results that have been archived or marked as false results the next time results are retrieved for the IR.
 * ``subtype``: <*Object*> **REQUIRED** The IR's subtype. 
     * ``id``: <*Integer*> **REQUIRED** The `ID of the subtype <https://docs.threatconnect.com/en/latest/rest_api/v3/intelligence_requirement_subtypes/intelligence_requirement_subtypes.html>`_.
 * ``tags``: <*Object*> A list of Tags applied to the IR.
@@ -139,13 +139,13 @@ The following is the request body schema for a PUT request to the ``/v3/intelReq
 * ``description``: <*String*> A description of the IR.
 * ``earliestTimestamp``: <*DateTime*> The start date in an IR query date range (ISO 8601).
 * ``keywordSections``: <*Array*> The sections that the IR's keyword query contains.
-    * ``compareValue``: <*String*> Specifies whether the section is an **includes** or **excludes** section. (Accepted values: **includes**, **excludes**)
+    * ``compareValue``: <*String*> Specifies whether the section contains keywords to include (**includes** or **include**) or keywords to exclude (**excludes** or **exclude**). (Accepted values: **includes**, **include**, **excludes**, **exclude**)
     * ``keywords``: <*Array of Objects*> A list of keywords that the section contains. Note that the total number of keywords added to an IR must not exceed the IR keyword limit configured by your System Administrator (the default limit is 300 keywords). Otherwise, a **400 Bad Request** error will be returned.
         * ``value``: <*String*> The keyword's value. For best practices on defining keywords in IR keyword queries, see the `Best Practices: Keywords for Intelligence Requirements <https://knowledge.threatconnect.com/docs/best-practices-keywords-for-intelligence-requirements>`_ knowledge base article.
     * ``sectionNumber``: <*Integer*> The section number for the keyword section.
 * ``latestTimestamp``: <*DateTime*> The end date in an IR query date range (ISO 8601).
 * ``requirementText``: <*String*> The IR's summary (i.e., the question, topic, or statement on which the IR focuses). The summary provided cannot be the same as the summary for an existing IR on the ThreatConnect instance.
-* ``resetResults``: <*Boolean*> Specifies whether to include results that have been archived or marked as false results the next time results are retrieved for the IR.
+* ``resetResults``: <*Boolean*> Specifies whether to include (**true**) or exclude (**false**) results that have been archived or marked as false results the next time results are retrieved for the IR.
 * ``subtype``: <*Object*> The IR's subtype. 
     * ``id``: <*Integer*> The `ID of the subtype <https://docs.threatconnect.com/en/latest/rest_api/v3/intelligence_requirement_subtypes/intelligence_requirement_subtypes.html>`_.
 * ``tags``: <*Object*> A list of Tags applied to the IR.
