@@ -32,6 +32,21 @@ Alternatively, refer to the following table for a list of available fields that 
      - Integer
      - TRUE
      - FALSE
+   * - default
+     - Indicates whether the Attribute is the default Attribute of its type for the Case to which it is added (this field applies to certain Attribute and data types only)
+     - Boolean
+     - FALSE
+     - TRUE
+   * - pinned
+     - Indicates whether the Attribute is to be displayed as a Pinned Attribute on the **Details** screen for the Case to which the Attribute is added
+     - Boolean
+     - FALSE
+     - TRUE
+   * - securityLabels
+     - A list of Security Labels applied to the Attribute
+     - `Security Label Object <https://docs.threatconnect.com/en/latest/rest_api/v3/security_labels/security_labels.html>`_
+     - TRUE
+     - FALSE
    * - source
      - The Attribute's source
      - String
