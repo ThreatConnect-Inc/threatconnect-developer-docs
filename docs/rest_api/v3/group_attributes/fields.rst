@@ -42,8 +42,8 @@ Alternatively, refer to the following table for a list of available fields that 
    * - securityLabels
      - A list of Security Labels applied to the Attribute
      - `Security Label Object <https://docs.threatconnect.com/en/latest/rest_api/v3/security_labels/security_labels.html>`_
-     - TRUE
      - FALSE
+     - TRUE
    * - source
      - The Attribute's source
      - String
